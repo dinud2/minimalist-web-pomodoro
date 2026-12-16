@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8">
+  <title>Timer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-space" aria-hidden="true"></div>
+      <div class="top-actions">
+        <button class="icon-button" id="themeToggle" aria-label="Switch theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+        <button class="history-button" id="historyToggle" aria-label="Study history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>STUDY HISTORY</span></button>
+      </div>
+    </header>
+
+    <section class="timer-view" id="timerView">
+      <div class="eyebrow"><span class="live-dot"></span><span id="phaseLabel">FOCUS SESSION</span></div>
+      <div class="timer-wrap">
+        <svg class="progress-ring" viewBox="0 0 360 360" aria-hidden="true"><circle class="ring-track" cx="180" cy="180" r="166"/><circle class="ring-progress" id="ringProgress" cx="180" cy="180" r="166"/></svg>
+        <div class="timer-face"><div class="timer-time" id="timerText">90<span>:</span>00</div><div class="timer-caption" id="timerCaption">TIME TO FOCUS</div></div>
+      </div>
+      <div class="controls">
+        <button class="primary-button" id="startButton"><span class="play-icon">▶</span><span>Start focus</span></button>
+        <button class="icon-button control-icon" id="resetButton" aria-label="Reset timer" title="Reset timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg></button>
+      </div>
+      <div class="cycle-note"><span class="cycle-symbol">◷</span><span><b id="workLength">90</b> min focus</span><span class="note-divider">/</span><span><b id="breakLength">10</b> min rest</span></div>
+    </section>
+
+    <section class="history-view hidden" id="historyView">
+      <div class="history-heading"></div>
+      <div class="stats-row"><div class="stat-card"><span class="stat-label">THIS WEEK</span><strong id="weekHours">0<span>h</span> 00<span>m</span></strong></div><div class="stat-card"><span class="stat-label">SESSIONS</span><strong id="weekSessions">0</strong></div><div class="stat-card"><span class="stat-label">BEST DAY</span><strong id="bestDay">—</strong></div></div>
+      <div class="graph-card"><div class="graph-head"><div><span>Last 365 days</span></div></div><div class="heatmap-scroll"><div class="month-labels" id="monthLabels"></div><div class="heatmap-layout"><div class="weekday-labels"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div><div class="heatmap" id="heatmap"></div></div></div><div class="graph-foot"><span>Less</span><i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i><span>More</span></div></div>
+    </section>
+
+    <footer><span></span><span></span><button id="editTimes" class="footer-link">SETTINGS</button></footer>
+  </main>
+
+  <dialog id="settingsDialog"><form method="dialog" id="settingsForm"><div class="dialog-head"><div><div class="eyebrow">PERSONALIZE</div><h2>Your rhythm</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div><p class="dialog-copy">Set the length of your focus and rest sessions.</p><label class="setting-row"><span><strong>Focus length</strong><small>Minutes in a work session</small></span><span class="number-field"><input id="workInput" type="number" min="1" max="240" value="90"><b>min</b></span></label><label class="setting-row"><span><strong>Break length</strong><small>Minutes to recharge</small></span><span class="number-field"><input id="breakInput" type="number" min="1" max="120" value="10"><b>min</b></span></label><div class="dialog-actions"><button class="secondary-button" id="cancelSettings" type="button">Cancel</button><button class="primary-button save-button" type="submit">Save settings</button></div></form></dialog>
+  <dialog id="completeDialog"><div class="complete-content"><span class="complete-icon">✳</span><div class="eyebrow" id="completeEyebrow">SESSION COMPLETE</div><h2 id="completeTitle">Nicely done.</h2><p id="completeCopy">You made space for focused work.</p><div class="dialog-actions"><button class="secondary-button" id="finishSession">Finish for now</button><button class="primary-button" id="nextSession">Start break</button></div></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
