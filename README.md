@@ -6,7 +6,7 @@ A simple timer for focused work and short breaks. It runs in your browser and ke
 
 Open `index.html` in a web browser. The default cycle is 90 minutes of focus followed by a 10 minute break. Use **Settings** to change either duration.
 
-Start the timer when you are ready. You can pause or reset at any time. Focus time is saved as you go, including time from paused or reset sessions. Break time is not counted. When a timer ends, choose whether to start the next session or finish for now.
+Start the timer when you are ready. If you reload the page, the timer restores its phase and remaining time. You can pause or reset at any time. Focus time is saved as you go, including time from paused or reset sessions. Break time is not counted. When a timer ends, choose whether to start the next session or finish for now.
 
 ## Study history
 
